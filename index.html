@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard XRP/BRL | Swing Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    
+<aside class="sidebar" id="sidebar">
+  <div class="brand-card">
+    <div class="hero-ribbon">
+      <span class="hero-badge">XRP/BRL Radar</span>
+      <span class="hero-badge" id="syncMode">Sincronizando...</span>
+    </div>
+    <h2>XRP/BRL Radar Pro</h2>
+    <p>Mesa pessoal para swing trade, montagem de posição, leitura de defesas e correlação com BTC/BRL.</p>
+  </div>
+
+  <nav class="nav-links">
+    <a class="nav-link active" href="./index.html"><span>Dashboard</span><b>01</b></a>
+    <a class="nav-link " href="./swing.html"><span>Estratégia Swing</span><b>02</b></a>
+    <a class="nav-link " href="./chart.html"><span>Gráfico & Marcações</span><b>03</b></a>
+    <a class="nav-link " href="./pro.html"><span>PRO+ Decisão</span><b>04</b></a>
+    <a class="nav-link " href="./news.html"><span>Notícias</span><b>05</b></a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <strong id="userName">Usuário</strong>
+      <span>Ambiente pessoal de estudo e operação</span>
+    </div>
+    <button class="ghost-btn" id="logoutBtn">Sair</button>
+  </div>
+</aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+          <h1>Dashboard XRP/BRL | Swing Desk</h1>
+          <p>Visão executiva para preço, contexto, swing, correlação com BTC e montagem de posição.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-pill">Uso pessoal</span>
+          <span class="mode-pill">Foco: Swing Position</span>
+        </div>
+      </header>
+
+      
+<section class="grid cols-3">
+  <article class="metric-card">
+    <span>XRP/BRL agora</span>
+    <strong id="priceMain">--</strong>
+    <b id="changeMain">--</b>
+  </article>
+  <article class="metric-card">
+    <span>XRP/USD agora</span>
+    <strong id="xrpUsdNow">--</strong>
+    <b>Preço internacional em dólar</b>
+  </article>
+  <article class="metric-card">
+    <span>USD/BRL agora</span>
+    <strong id="usdBrlNow">--</strong>
+    <b>Câmbio usado para conversão</b>
+  </article>
+  <article class="metric-card">
+    <span>XRP em BRL via conversão</span>
+    <strong id="convertedBrlNow">--</strong>
+    <b>Conversão de XRP/USD para real</b>
+  </article>
+  <article class="metric-card">
+    <span>Melhor compra</span>
+    <strong id="bestBuyValue">--</strong>
+    <b>Zona preferencial</b>
+  </article>
+  <article class="metric-card">
+    <span>Melhor venda</span>
+    <strong id="bestSellValue">--</strong>
+    <b>Zona preferencial</b>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="topbar" style="padding:0">
+    <div>
+      <h2>Resumo operacional</h2>
+      <p class="lead" id="marketInsight">Calculando níveis...</p>
+    </div>
+    <div class="chart-plan" id="buySellGrid"></div>
+  </div>
+</section>
+
+<section class="grid cols-2">
+  <div class="panel">
+    <h3>Leitura de fluxo</h3>
+    <div class="flow-grid">
+      <div class="mini-card">
+        <div class="mini-card-top"><span>VWAP</span><strong id="vwapValue">--</strong></div>
+        <p>Preço médio ponderado do período usado para a leitura atual.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-top"><span>Viés atual</span><strong id="biasValue">--</strong></div>
+        <p>Direcionamento derivado da confluência entre fluxo e contexto.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-top"><span>Fluxo dominante</span><strong id="dominantFlow">--</strong></div>
+        <p>Leitura agregada das agressões compradoras x vendedoras.</p>
+      </div>
+    </div>
+    <div class="flow-grid" style="margin-top:14px">
+      <div class="mini-card buy">
+        <div class="mini-card-top"><span>Qtd. agressão compradora</span><strong id="buyAggQty">--</strong></div>
+        <p>Volume total observado na leitura de negócios agregados.</p>
+      </div>
+      <div class="mini-card sell">
+        <div class="mini-card-top"><span>Qtd. agressão vendedora</span><strong id="sellAggQty">--</strong></div>
+        <p>Volume total observado na leitura de negócios agregados.</p>
+      </div>
+      <a class="mini-card" href="./chart.html">
+        <div class="mini-card-top"><span>Gráfico completo</span><strong>Abrir</strong></div>
+        <p>Ir para marcações, posições, stop, alvo e linhas horizontais.</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Níveis principais</h3>
+    <div class="two-cols">
+      <div>
+        <p class="muted">Defesas relevantes</p>
+        <div class="level-list" id="defenseList"></div>
+      </div>
+      <div>
+        <p class="muted">Ofertas relevantes</p>
+        <div class="level-list" id="offerList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid cols-2">
+  <div class="panel">
+    <h3>Agressões por região de preço</h3>
+    <div class="two-cols">
+      <div>
+        <p class="muted">Compradoras</p>
+        <div class="level-list" id="buyAggList"></div>
+      </div>
+      <div>
+        <p class="muted">Vendedoras</p>
+        <div class="level-list" id="sellAggList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Posições recentes</h3>
+    <p class="lead">Suas posições salvas aparecem aqui e no gráfico.</p>
+    <div class="saved-stack" id="positionsPreview"></div>
+  </div>
+</section>
+
+<section class="grid cols-3 pro-radar-grid">
+  <article class="metric-card context-card"><span>Contexto automático</span><strong id="contextMode">--</strong><b id="contextReason">Calculando leitura operacional...</b></article>
+  <article class="metric-card"><span>Alerta ativo mais próximo</span><strong id="nearestAlert">--</strong><b>Monitoramento automático</b></article>
+  <article class="metric-card"><span>WinRate do diário</span><strong id="tradeWinRate">--</strong><b id="tradeStatsText">Sem trades registrados</b></article>
+</section>
+<section class="grid cols-2">
+  <div class="panel">
+    <div class="panel-title-row"><div><h3>Radar PRO de decisão</h3><p class="lead">Leitura direta para não operar no improviso.</p></div><span class="panel-chip" id="riskBadge">Risco: --</span></div>
+    <div class="decision-stack" id="decisionStack"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-title-row"><div><h3>Alertas de preço</h3><p class="lead">Crie alertas para não ficar preso olhando a tela.</p></div><a class="ghost-btn small" href="./pro.html">Gerenciar</a></div>
+    <form class="quick-alert-form" id="quickAlertForm">
+      <label class="field"><span>Preço XRP/BRL</span><input id="quickAlertPrice" type="number" step="0.0001" placeholder="Ex: 3.2500"></label>
+      <label class="field"><span>Direção</span><select id="quickAlertDirection"><option value="above">Acima ou igual</option><option value="below">Abaixo ou igual</option></select></label>
+      <button class="primary-btn" type="submit">Criar alerta</button>
+    </form>
+    <div class="saved-stack" id="alertsPreview"></div>
+  </div>
+</section>
+
+<section class="grid cols-2">
+  <div class="panel">
+    <h3>Notícias</h3>
+    <p class="lead">Últimas manchetes para contexto de XRP e mercado cripto.</p>
+    <div class="news-list" id="newsPreview"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Como interpretar</h3>
+    <div class="saved-stack">
+      <div class="mini-card">
+        <div class="mini-card-top"><span>Melhor compra</span><strong>Pullback em defesa</strong></div>
+        <p>Normalmente faz mais sentido quando o preço volta em uma defesa com fluxo comprador preservado.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-top"><span>Melhor venda</span><strong>Repique em oferta</strong></div>
+        <p>Zona preferencial para realização ou venda quando há resistência, enfraquecimento e agressão contrária.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-top"><span>Aviso importante</span><strong>Uso pessoal</strong></div>
+        <p>As leituras de melhor compra/venda e agressão são analíticas e não garantem resultado financeiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="topbar" style="padding:0">
+    <div>
+      <h2>Estrutura de swing</h2>
+      <p class="lead">Use a mesa de swing para montar posição em etapas, acompanhar invalidação e planejar reduções com mais disciplina.</p>
+    </div>
+    <div class="topbar-actions">
+      <a class="primary-btn" href="./swing.html">Abrir Estratégia Swing</a>
+    </div>
+  </div>
+</section>
+
+
+      <div class="footer-note">© <span id="yearNow"></span> XRP/BRL Radar Pro</div>
+    </main>
+  </div>
+  <div class="toast-root" id="toastRoot"></div>
+  <script src="./config.js"></script>
+  <script src="./js/demo-data.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

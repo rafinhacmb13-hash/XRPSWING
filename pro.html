@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRO+ Híbrido | XRP/BRL Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand-card">
+    <div class="hero-ribbon"><span class="hero-badge">XRP/BRL Radar</span><span class="hero-badge" id="syncMode">Sincronizando...</span></div>
+    <h2>XRP/BRL Radar Pro</h2>
+    <p>Mesa pessoal para swing trade, montagem de posição, leitura de defesas e correlação com BTC/BRL.</p>
+  </div>
+  <nav class="nav-links">
+    <a class="nav-link " href="./index.html"><span>Dashboard</span><b>01</b></a>
+    <a class="nav-link " href="./swing.html"><span>Estratégia Swing</span><b>02</b></a>
+    <a class="nav-link " href="./chart.html"><span>Gráfico & Marcações</span><b>03</b></a>
+    <a class="nav-link active" href="./pro.html"><span>PRO+ Decisão</span><b>04</b></a>
+    <a class="nav-link " href="./news.html"><span>Notícias</span><b>05</b></a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-card"><strong id="userName">Usuário</strong><span>Ambiente pessoal de estudo e operação</span></div><button class="ghost-btn" id="logoutBtn">Sair</button></div>
+</aside>
+    <main class="content">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu-btn" id="mobileMenuBtn">Menu</button><h1>PRO+ Híbrido de Decisão</h1><p>Radar para swing + scalping, com score operacional, fluxo, liquidez, falso rompimento e gestão de risco.</p></div>
+        <div class="topbar-actions"><span class="mode-pill">Terminal pessoal</span><span class="mode-pill" id="proPriceNow">Preço: --</span></div>
+      </header>
+
+      <section class="proplus-hero">
+        <div class="decision-command" id="decisionCommand">
+          <span class="label">Decisão PRO+</span>
+          <strong id="ppSuggestion">Sincronizando...</strong>
+          <p id="ppAction">Carregando leitura híbrida de mercado.</p>
+          <div class="score-bar"><span id="ppScoreBar"></span></div>
+          <small id="ppScoreText">Score: --/5</small>
+        </div>
+        <div class="proplus-grid">
+          <article class="proplus-card"><span>Modo Swing</span><strong id="ppSwing">--</strong><small>Contexto posicional</small></article>
+          <article class="proplus-card"><span>Modo Scalping</span><strong id="ppScalp">--</strong><small>Timing curto</small></article>
+          <article class="proplus-card"><span>Fluxo</span><strong id="ppFlow">--</strong><small id="ppFlowDetail">--</small></article>
+          <article class="proplus-card"><span>Falso rompimento</span><strong id="ppFakeBreak">--</strong><small>Filtro contra entrada ruim</small></article>
+        </div>
+      </section>
+      <section class="grid cols-3">
+        <article class="panel proplus-panel"><h3>Força compradora x vendedora</h3><div class="flow-meter"><div id="ppBuyBar"></div><div id="ppSellBar"></div></div><div class="flow-row"><span>Compra: <b id="ppBuyPct">--</b></span><span>Venda: <b id="ppSellPct">--</b></span></div><p class="lead" id="ppDelta">Delta: --</p></article>
+        <article class="panel proplus-panel"><h3>Mapa de liquidez</h3><div class="decision-stack"><div class="decision-item"><strong>Liquidez acima</strong><span id="ppLiqAbove">--</span></div><div class="decision-item"><strong>Liquidez abaixo</strong><span id="ppLiqBelow">--</span></div></div></article>
+        <article class="panel proplus-panel"><h3>Gestão de risco automática</h3><div class="decision-stack"><div class="decision-item"><strong>Stop sugerido</strong><span id="ppStop">--</span></div><div class="decision-item"><strong>Alvo técnico</strong><span id="ppTarget">--</span></div><div class="decision-item"><strong>Observação</strong><span id="ppRiskHint">--</span></div></div></article>
+      </section>
+
+      <section class="grid cols-4">
+        <article class="metric-card"><span>Total de trades</span><strong id="statTotal">0</strong><b>Operações registradas</b></article>
+        <article class="metric-card"><span>WinRate</span><strong id="statWinRate">--</strong><b id="statWL">0 wins / 0 loss</b></article>
+        <article class="metric-card"><span>Resultado líquido</span><strong id="statNet">R$ 0,0000</strong><b>Somatório por unidade</b></article>
+        <article class="metric-card"><span>Alertas ativos</span><strong id="statAlerts">0</strong><b>Monitoramento automático</b></article>
+      </section>
+      <section class="grid cols-2">
+        <div class="panel"><h3>Registrar trade</h3><p class="lead">Registre entrada, saída e motivo para construir disciplina e estatística.</p>
+          <form class="form-grid full" id="tradeForm">
+            <label class="field"><span>Lado</span><select id="tradeSide"><option value="buy">Compra</option><option value="sell">Venda</option></select></label>
+            <label class="field"><span>Resultado</span><select id="tradeResult"><option value="win">Win</option><option value="loss">Loss</option><option value="be">Zero a zero</option><option value="open">Aberto</option></select></label>
+            <label class="field"><span>Entrada</span><input id="tradeEntry" type="number" step="0.0001" required></label>
+            <label class="field"><span>Saída</span><input id="tradeExit" type="number" step="0.0001"></label>
+            <label class="field"><span>Motivo</span><select id="tradeSetup"><option>Pullback em defesa</option><option>Rompimento confirmado</option><option>Absorção compradora</option><option>Exaustão vendedora</option><option>Realização em resistência</option><option>Erro operacional</option></select></label>
+            <label class="field"><span>Observação</span><input id="tradeNote" placeholder="Ex: aguardei confirmação no fluxo"></label>
+            <button class="primary-btn" type="submit">Salvar trade</button>
+          </form>
+        </div>
+        <div class="panel"><h3>Criar alerta</h3><p class="lead">O sistema checa automaticamente o preço atual e avisa quando tocar no nível.</p>
+          <form class="form-grid full" id="alertForm">
+            <label class="field"><span>Preço XRP/BRL</span><input id="alertPrice" type="number" step="0.0001" required></label>
+            <label class="field"><span>Condição</span><select id="alertDirection"><option value="above">Preço acima ou igual</option><option value="below">Preço abaixo ou igual</option></select></label>
+            <label class="field"><span>Descrição</span><input id="alertLabel" placeholder="Ex: Rompimento da resistência"></label>
+            <button class="secondary-btn" type="submit">Ativar alerta</button>
+          </form><div class="saved-stack" id="activeAlertsList"></div>
+        </div>
+      </section>
+      <section class="grid cols-2"><div class="panel"><h3>Histórico de trades</h3><div class="saved-stack" id="tradeList"></div></div><div class="panel"><h3>Checklist de disciplina</h3><div class="check-list"><div class="check-item"><strong>1. Contexto</strong><span class="subtle">Operar a favor do contexto ou aguardar inversão clara.</span></div><div class="check-item"><strong>2. Região</strong><span class="subtle">Entrada apenas em defesa, oferta, VWAP ou rompimento validado.</span></div><div class="check-item"><strong>3. Confirmação</strong><span class="subtle">Volume/agressão precisa confirmar antes de aumentar mão.</span></div><div class="check-item"><strong>4. Invalidação</strong><span class="subtle">Stop definido antes da entrada. Sem improviso.</span></div></div></div></section>
+      <div class="footer-note">© <span id="yearNow"></span> XRP/BRL Radar Pro</div>
+    </main>
+  </div><div class="toast-root" id="toastRoot"></div>
+  <script src="./config.js"></script><script src="./js/demo-data.js"></script><script src="./js/core.js"></script><script src="./js/pro-page.js"></script>
+</body>
+</html>

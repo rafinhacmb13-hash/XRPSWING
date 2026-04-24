@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | XRP/BRL Radar Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="auth-body">
+  <section class="auth-shell">
+    <div class="auth-hero">
+      <div>
+        <div class="hero-ribbon">
+          <span class="hero-badge">XRP/BRL</span>
+          <span class="hero-badge">BTC/BRL</span>
+          <span class="hero-badge">Fluxo & Defesa</span>
+        </div>
+        <h1>Seu terminal pessoal para acompanhar XRP/BRL com visão prática de entrada, saída e correlação.</h1>
+        <p>
+          Painel pronto para GitHub Pages com login, notícias, gráfico com marcações, sincronização com Google Sheets via Apps Script
+          e modo demo para testar sem configurar nada no primeiro acesso.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <b>Marque posições</b>
+          <span>Entrada, stop, alvo e anotações no gráfico</span>
+        </div>
+        <div class="hero-stat">
+          <b>Notícias</b>
+          <span>Feed integrado para XRP, Ripple e mercado cripto</span>
+        </div>
+        <div class="hero-stat">
+          <b>Fluxo</b>
+          <span>Defesas, agressões e plano operacional</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <span class="panel-chip">Entrar no painel</span>
+      <h2 style="margin:14px 0 8px">Login</h2>
+      <p class="muted" id="loginHelper"></p>
+
+      <form id="loginForm" class="auth-form">
+        <label class="field">
+          <span>Usuário</span>
+          <input type="text" name="username" placeholder="Seu usuário" required />
+        </label>
+
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" name="password" placeholder="Sua senha" required />
+        </label>
+
+        <div class="auth-actions">
+          <button class="primary-btn" type="submit">Entrar</button>
+          <a class="ghost-btn" href="./index.html">Abrir direto em demo</a>
+        </div>
+      </form>
+
+      <p class="auth-footer">
+        Dica: para teste rápido local, o modo demo já deixa tudo funcional. Depois, basta publicar o Apps Script e preencher a URL no arquivo config.js.
+      </p>
+    </div>
+  </section>
+
+  <div class="toast-root" id="toastRoot"></div>
+  <script src="./config.js"></script>
+  <script src="./js/demo-data.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/login-page.js"></script>
+</body>
+</html>

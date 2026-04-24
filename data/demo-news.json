@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "mode": "demo",
+  "items": [
+    {
+      "title": "XRP ganha força com aumento de volume em BRL e melhora no sentimento do mercado",
+      "link": "#",
+      "source": "Feed Demo",
+      "publishedAt": "2026-04-22T09:00:00Z",
+      "summary": "Volume acima da média e fluxo comprador estimado fortalecem o cenário de continuidade."
+    },
+    {
+      "title": "Bitcoin sustenta faixa de valor e reforça leitura de correlação para altcoins",
+      "link": "#",
+      "source": "Feed Demo",
+      "publishedAt": "2026-04-22T07:30:00Z",
+      "summary": "BTC/BRL permanece como principal referência de risco e direção para XRP/BRL."
+    },
+    {
+      "title": "Regiões de defesa aparecem perto de suportes intradiários em XRP/BRL",
+      "link": "#",
+      "source": "Feed Demo",
+      "publishedAt": "2026-04-21T19:15:00Z",
+      "summary": "Rejeições de mínima com volume sugerem atuação compradora em pontos específicos do gráfico."
+    }
+  ]
+}

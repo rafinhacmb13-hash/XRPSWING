@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gráfico & Marcações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    
+<aside class="sidebar" id="sidebar">
+  <div class="brand-card">
+    <div class="hero-ribbon">
+      <span class="hero-badge">XRP/BRL Radar</span>
+      <span class="hero-badge" id="syncMode">Sincronizando...</span>
+    </div>
+    <h2>XRP/BRL Radar Pro</h2>
+    <p>Mesa pessoal para swing trade, montagem de posição, leitura de defesas e correlação com BTC/BRL.</p>
+  </div>
+
+  <nav class="nav-links">
+    <a class="nav-link " href="./index.html"><span>Dashboard</span><b>01</b></a>
+    <a class="nav-link " href="./swing.html"><span>Estratégia Swing</span><b>02</b></a>
+    <a class="nav-link active" href="./chart.html"><span>Gráfico & Marcações</span><b>03</b></a>
+    <a class="nav-link " href="./pro.html"><span>PRO+ Decisão</span><b>04</b></a>
+    <a class="nav-link " href="./news.html"><span>Notícias</span><b>05</b></a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <strong id="userName">Usuário</strong>
+      <span>Ambiente pessoal de estudo e operação</span>
+    </div>
+    <button class="ghost-btn" id="logoutBtn">Sair</button>
+  </div>
+</aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+          <h1>Gráfico & Marcações</h1>
+          <p>Painel para marcar entrada, stop, alvo, defesas e observações diretamente na leitura.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-pill">Uso pessoal</span>
+          <span class="mode-pill">Sheets + Apps Script</span>
+        </div>
+      </header>
+
+      
+<section class="panel chart-panel">
+  <div class="chart-head">
+    <div>
+      <h2>Gráfico XRP/BRL</h2>
+      <p class="lead">Clique no gráfico para usar o preço selecionado nos formulários. Último preço: <strong id="lastPriceInline">--</strong></p>
+      <div class="chart-plan" id="chartPlan"></div>
+    </div>
+    <div class="chart-toolbar">
+      <span class="mode-pill" id="crosshairInfo">Selecionado: --</span>
+      <button class="ghost-btn small" id="useSelectedPriceBtn">Usar preço selecionado</button>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-box" id="xrpChart"></div>
+  </div>
+</section>
+
+<section class="panel chart-panel">
+  <div class="chart-head">
+    <div>
+      <h2>BTC/BRL correlacionado</h2>
+      <p class="lead">Linha normalizada para comparar direção e aceleração relativa com XRP/BRL.</p>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-box small" id="btcChart"></div>
+  </div>
+</section>
+
+<section class="saved-grid">
+  <div class="panel">
+    <h3>Salvar posição</h3>
+    <form class="stack" id="positionForm">
+      <div class="form-grid">
+        <label class="field">
+          <span>Lado</span>
+          <select name="side">
+            <option value="buy">Compra</option>
+            <option value="sell">Venda</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Etiqueta</span>
+          <input type="text" name="label" placeholder="Ex.: scalp manhã" />
+        </label>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span>Entrada</span>
+          <input type="number" step="0.000001" name="entry" placeholder="Preço de entrada" />
+        </label>
+        <label class="field">
+          <span>Stop</span>
+          <input type="number" step="0.000001" name="stop" placeholder="Preço de stop" />
+        </label>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span>Alvo</span>
+          <input type="number" step="0.000001" name="target" placeholder="Preço de alvo" />
+        </label>
+      </div>
+      <button class="primary-btn" type="submit">Salvar posição</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>Salvar marcação</h3>
+    <form class="stack" id="annotationForm">
+      <label class="field">
+        <span>Preço</span>
+        <input type="number" step="0.000001" name="price" placeholder="Preço da marcação" />
+      </label>
+      <label class="field">
+        <span>Observação</span>
+        <textarea name="note" placeholder="Ex.: defesa forte, absorção, compra institucional, saída parcial..."></textarea>
+      </label>
+      <button class="secondary-btn" type="submit">Salvar marcação</button>
+    </form>
+  </div>
+</section>
+
+<section class="saved-grid">
+  <div class="panel">
+    <h3>Posições salvas</h3>
+    <div class="saved-stack" id="savedPositions"></div>
+  </div>
+  <div class="panel">
+    <h3>Marcações salvas</h3>
+    <div class="saved-stack" id="savedAnnotations"></div>
+  </div>
+</section>
+
+
+      <div class="footer-note">© <span id="yearNow"></span> XRP/BRL Radar Pro</div>
+    </main>
+  </div>
+  <div class="toast-root" id="toastRoot"></div>
+  <script src="./config.js"></script>
+  <script src="./js/demo-data.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="./js/chart-page.js"></script>
+</body>
+</html>
